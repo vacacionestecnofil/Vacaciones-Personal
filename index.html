@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portal del Colaborador · Mis Vacaciones</title>
+<style>
+:root{--navy:#1f3a68;--navy2:#2b4c84;--bg:#eef2f7;--card:#fff;--line:#d9e1ec;--txt:#1c2a3f;--mut:#5d6b80;--soft:#dde7f3;--red:#c0392b;--amber:#d68910;--green:#1e8449}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--txt)}
+header{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 28px}
+.brand{display:flex;align-items:center;gap:18px;font-size:22px}
+.brand b{font-weight:800;letter-spacing:.5px}.brand span{border-left:1px solid #ffffff66;padding-left:18px;font-weight:300}
+.hright{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:700}
+.wrap{display:flex;min-height:calc(100vh - 60px)}
+aside{width:170px;background:linear-gradient(180deg,#d8e6f5 0,#d8e6f5 230px,var(--navy) 230px);padding:24px 16px;color:#fff;flex-shrink:0}
+aside .tip{margin-top:70px;font-size:14px;line-height:1.4}
+main{flex:1;padding:18px 26px;max-width:1100px}
+.search{background:var(--soft);border-radius:10px;padding:14px 16px}
+.search label{font-weight:700;font-size:15px;display:block;margin-bottom:8px}
+.sbox{display:flex;max-width:560px;position:relative}
+.sbox input{flex:1;padding:9px 12px;font-size:16px;border:1px solid #b9c6d8;border-radius:6px 0 0 6px;outline:none}
+.sbox button{background:var(--navy);border:0;color:#fff;width:46px;border-radius:0 6px 6px 0;cursor:pointer}
+.sug{position:absolute;top:42px;left:0;right:46px;background:#fff;border:1px solid var(--line);border-radius:6px;z-index:5;max-height:260px;overflow:auto;display:none;box-shadow:0 6px 18px #0002}
+.sug div{padding:7px 12px;cursor:pointer;font-size:14px}.sug div:hover,.sug div.on{background:var(--soft)}
+.msg{color:var(--red);font-size:14px;margin-top:8px}
+.who{display:flex;align-items:center;gap:16px;margin:18px 4px}
+.avatar{width:54px;height:54px;border-radius:50%;background:#e4eaf2;display:grid;place-items:center}
+.who h2{margin:0 0 4px;font-size:20px}.who small{color:var(--mut);font-size:13px}
+.badge{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700;margin-left:10px;vertical-align:middle}
+.b-NO{background:#e3f4ea;color:var(--green)}.b-PROX{background:#fdf0d9;color:var(--amber)}.b-VENC{background:#fbe3e0;color:var(--red)}
+.cards{display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start}
+.card.main{background:var(--navy);color:#fff;border:0;border-left:6px solid #5b8fd6;align-items:center}
+.card .lbl{font-size:14px;font-weight:600}.card .val{font-size:30px;font-weight:800;margin-top:4px}.card .val small{font-size:16px;font-weight:400;margin-left:4px}
+.card.main .val{font-size:44px}.card .sub{font-size:12px;color:var(--mut);margin-top:2px}.card.main .sub{color:#c9d7ee}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:16px}
+.panel h3{margin:0 0 10px;font-size:16px}
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--navy);color:#fff;font-weight:600;padding:7px 10px;text-align:center}
+td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:center}td:first-child,th:first-child{text-align:left}
+tr.tot td{background:var(--soft);font-weight:800}
+.info{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}.info b{color:var(--mut);font-weight:600}
+.alert{margin-top:12px;padding:10px 12px;border-radius:8px;font-size:14px}
+.empty{color:var(--mut);text-align:center;padding:40px;font-size:15px}
+.foot{color:var(--mut);font-size:12px;margin-top:14px}
+@media(max-width:860px){aside{display:none}.cards{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><b>▰▰ RR.HH.</b><span>Portal del Colaborador</span></div>
+  <div class="hright"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Mis Vacaciones</div>
+</header>
+<div class="wrap">
+<aside>
+  <svg viewBox="0 0 140 130" width="138"><circle cx="105" cy="28" r="14" fill="#f6d77a"/><path d="M98 120 C100 90 104 70 112 52" stroke="#1f3a68" stroke-width="5" fill="none"/><path d="M112 52 q-22 -14 -40 2 M112 52 q-4 -24 -26 -26 M112 52 q16 -18 34 -8 M112 52 q22 0 26 20" stroke="#1f3a68" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="10" y="40" width="70" height="62" rx="8" fill="#fff" stroke="#1f3a68" stroke-width="4"/><rect x="10" y="40" width="70" height="16" rx="6" fill="#1f3a68"/><g fill="#1f3a68"><rect x="20" y="64" width="10" height="8"/><rect x="36" y="64" width="10" height="8"/><rect x="52" y="64" width="10" height="8"/><rect x="20" y="80" width="10" height="8"/><rect x="36" y="80" width="10" height="8"/></g><circle cx="74" cy="96" r="13" fill="#fff" stroke="#1f3a68" stroke-width="4"/><path d="M68 96l4 4 8-8" stroke="#1f3a68" stroke-width="4" fill="none"/></svg>
+  <div class="tip">ⓘ<br>Consulta tu saldo de vacaciones pendientes con tu código de trabajador.</div>
+</aside>
+<main>
+  <div class="search">
+    <label for="q">Ingresa tu código de trabajador o tu nombre</label>
+    <div class="sbox">
+      <input id="q" autocomplete="off" placeholder="Ej.: 2766">
+      <button id="go" aria-label="Buscar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+      <div class="sug" id="sug"></div>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+  <div id="out"><div class="empty">Escribe tu código y pulsa buscar para ver tu saldo de vacaciones.</div></div>
+  <div class="foot">Saldo al 31/10/2026 · Vacaciones gozadas de enero a noviembre 2026 · Fecha de corte del reporte: 30/11/2026</div>
+</main>
+</div>
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const f2=v=>Number(v).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap=s=>String(s).toLowerCase().replace(/(^|\s)\S/g,m=>m.toUpperCase());
+const RG={'NO':['b-NO','Sin alerta de vencimiento'],'PROX A VENCER':['b-PROX','Próximas a vencer'],'VENCIDAS':['b-VENC','Vencidas']};
+function render(e){
+  const iy=+e.i.slice(6); let y=Math.max(e.py,iy);
+  const goz=e.gz.reduce((a,g)=>a+g[2],0);
+  const rows=[];
+  if(e.dc>0) rows.push([`${y-2} – ${y-1}`,'Días críticos (periodo más antiguo)',e.dc]);
+  if(e.dp>0) rows.push([`${y-1} – ${y}`,'Cumplido, pendiente de goce',e.dp]);
+  rows.push([`${y} – ${y+1}`,'En curso (días truncos)',e.tr]);
+  const rg=RG[e.rg]||['b-NO',e.rg];
+  let alert='';
+  if(e.rg==='VENCIDAS') alert=`<div class="alert" style="background:#fbe3e0;color:#922b21">Tienes días de vacaciones vencidos. Coordina con tu líder para programarlos cuanto antes.</div>`;
+  else if(e.rg==='PROX A VENCER') alert=`<div class="alert" style="background:#fdf0d9;color:#9a6408">Tus días pendientes están por vencer. Prográmalos antes de <b>${esc(e.pr)}</b>.</div>`;
+  $('out').innerHTML=`
+  <div class="who"><div class="avatar"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div>
+   <div><h2>${esc(cap(e.n))}<span class="badge ${rg[0]}">${rg[1]}</span></h2>
+   <small>Código: ${esc(e.c)} &nbsp;|&nbsp; Área: ${esc(cap(e.a))} &nbsp;|&nbsp; ${esc(cap(e.g))}</small></div></div>
+  <div class="cards">
+   <div class="card main"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2"/></svg>
+     <div><div class="lbl">Saldo total de vacaciones</div><div class="val">${f2(e.s)}<small>días</small></div><div class="sub">Al 31/10/2026</div></div></div>
+   <div class="card"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M12 13v5M9.5 15.5h5"/></svg>
+     <div><div class="lbl">Días pendientes</div><div class="val">${f2(e.dc+e.dp)}<small>días</small></div><div class="sub">Periodos ya cumplidos</div></div></div>
+   <div class="card"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/></svg>
+     <div><div class="lbl">Días truncos</div><div class="val">${f2(e.tr)}<small>días</small></div><div class="sub">Periodo en curso</div></div></div>
+   <div class="card"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1f3a68" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8.5 15l2.5 2.5 4.5-4.5"/></svg>
+     <div><div class="lbl">Días gozados 2026</div><div class="val">${Number.isInteger(goz)?goz:f2(goz)}<small>días</small></div><div class="sub">Enero a noviembre</div></div></div>
+  </div>
+  ${alert}
+  <div class="grid2">
+   <div class="panel"><h3>Detalle por periodo</h3>
+    <table><tr><th>Periodo</th><th>Situación</th><th>Días pendientes</th></tr>
+    ${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${f2(r[2])}</td></tr>`).join('')}
+    <tr class="tot"><td>Total</td><td></td><td>${f2(e.s)}</td></tr></table>
+    <h3 style="margin-top:16px">Vacaciones gozadas en 2026</h3>
+    ${e.gz.length?`<table><tr><th>Desde</th><th>Hasta</th><th>Días</th></tr>${e.gz.map(g=>`<tr><td>${g[0]}</td><td>${g[1]}</td><td>${g[2]}</td></tr>`).join('')}<tr class="tot"><td>Total</td><td></td><td>${goz}</td></tr></table>`:'<div class="sub" style="color:var(--mut)">No registra vacaciones gozadas en 2026.</div>'}
+   </div>
+   <div class="panel"><h3>Mis datos</h3>
+    <div class="info"><b>Cargo</b><span>${esc(cap(e.cg))}</span><b>Líder</b><span>${esc(cap(e.l||'—'))}</span><b>Tipo</b><span>${esc(cap(e.t))}</span>
+    <b>Gerencia</b><span>${esc(cap(e.g))}</span><b>Área</b><span>${esc(cap(e.a))}</span><b>Fecha de ingreso</b><span>${e.i}</span>
+    <b>Programar antes de</b><span>${e.pr?esc(e.pr):'—'}</span></div>
+   </div>
+  </div>`;
+}
+function find(v){v=v.trim();if(!v)return null;const up=v.toUpperCase();
+  return DATA.find(e=>e.c===v.replace(/^0+/,'')||e.c===v)||DATA.find(e=>e.n===up)||null}
+function search(){const v=$('q').value;$('sug').style.display='none';const e=find(v);
+  if(e){$('msg').textContent='';render(e)}else{$('msg').textContent=v.trim()?'No se encontró ese código. Revísalo e inténtalo de nuevo.':'Ingresa tu código.'}}
+$('go').onclick=search;
+$('q').addEventListener('keydown',ev=>{if(ev.key==='Enter')search()});
+$('q').addEventListener('input',()=>{const v=$('q').value.trim().toUpperCase();const s=$('sug');
+  if(v.length<2){s.style.display='none';return}
+  const m=DATA.filter(e=>e.c.startsWith(v)||e.n.includes(v)).slice(0,8);
+  s.innerHTML=m.map(e=>`<div data-c="${e.c}">${e.c} · ${esc(cap(e.n))}</div>`).join('');s.style.display=m.length?'block':'none'});
+$('sug').addEventListener('click',ev=>{const c=ev.target.dataset.c;if(c){$('q').value=c;search()}});
+document.addEventListener('click',ev=>{if(!ev.target.closest('.sbox'))$('sug').style.display='none'});
+</script>
+</body>
+</html>
